@@ -19,6 +19,17 @@
   h1{font-size:24px;line-height:1.35}
   .sub{color:var(--muted);margin-top:6px;font-size:15px}
   .badge{display:inline-block;margin-top:12px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:13px;color:var(--muted)}
+  .giftcard{width:280px;max-width:90%;aspect-ratio:1.586;margin:20px auto 4px;background:#14202b;border-radius:18px;color:#fff;text-align:left;padding:20px;position:relative;overflow:hidden}
+  .giftcard .ring{position:absolute;border:2px solid rgba(255,255,255,.14);border-radius:50%}
+  .giftcard .r1{width:190px;height:190px;right:-70px;top:-90px}
+  .giftcard .r2{width:120px;height:120px;right:-30px;bottom:-70px}
+  .giftcard .gc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+  .giftcard .gc-name{font-size:17px;font-weight:800;line-height:1.3}
+  .giftcard .gc-region{font-size:12px;color:#9fb3c4;font-weight:600;letter-spacing:.08em}
+  .giftcard .gc-bottom{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}
+  .giftcard .gc-code{font-size:13px;letter-spacing:.18em;color:#c9d6e2}
+  .giftcard .gc-usd{font-size:22px;font-weight:800}
+  .disclaimer{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
   .warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);border-radius:12px;padding:12px 14px;margin:20px 0;font-size:14px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
   .item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 14px;text-align:center}
@@ -51,6 +62,20 @@
     <h1>iTunes Gift Card (US)</h1>
     <p class="sub">App Store / iTunes / Apple Music / iCloud အတွက်<br>US Region code များ</p>
     <span class="badge">KPay / WavePay ဖြင့် ဝယ်ယူနိုင်ပါသည်</span>
+    <div class="giftcard" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="gc-top">
+        <div>
+          <div class="gc-name">iTunes Gift Card</div>
+          <div class="gc-region">US REGION</div>
+        </div>
+        <svg width="26" height="26" viewBox="0 0 384 512" fill="#fff"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      </div>
+      <div class="gc-bottom">
+        <span class="gc-code">XXXX-XXXX-XXXX</span>
+        <span class="gc-usd">USD</span>
+      </div>
+    </div>
   </header>
 
   <div class="warn">
@@ -93,6 +118,7 @@
   <footer>
     <p>မေးမြန်းရန် — <a href="https://t.me/itzm3rei">Telegram @Itzm3Rei</a></p>
     <p style="margin-top:6px">eFootball Friend Invitation service လည်း ရှိပါသည် — <a href="https://kyaungtharr.github.io/efootball-invite/">ဒီမှာ ကြည့်ပါ</a></p>
+    <p class="disclaimer">Apple, iTunes နှင့် App Store တို့သည် Apple Inc. ၏ trademark များဖြစ်သည်။<br>ဤ page သည် Apple နှင့် မသက်ဆိုင်သော လွတ်လပ်သော ရောင်းသူဖြစ်ပြီး Apple ၏ ထောက်ခံမှု မရှိပါ။</p>
   </footer>
 </div>
 
