@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iTunes Gift Card (US) — ဝယ်ယူရန်</title>
+<meta name="description" content="iTunes / App Store Gift Card (US Region) — KPay / WavePay ဖြင့် ဝယ်ယူနိုင်ပါသည်။ Code ကို Telegram မှ ပို့ပေးပါသည်။">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --text:#14202b; --muted:#5b6b78;
+    --action:#0b6bcb; --action-dark:#095aa9; --border:#dde4ea;
+    --warn-bg:#fff7e6; --warn-border:#e8c87a; --warn-text:#6b5310;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+  header{text-align:center;padding:24px 0 8px}
+  .logo{width:64px;height:64px;margin:0 auto 12px;border-radius:16px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px}
+  h1{font-size:24px;line-height:1.35}
+  .sub{color:var(--muted);margin-top:6px;font-size:15px}
+  .badge{display:inline-block;margin-top:12px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:13px;color:var(--muted)}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);border-radius:12px;padding:12px 14px;margin:20px 0;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+  .item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 14px;text-align:center}
+  .item .usd{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .item .price{font-size:28px;font-weight:800;margin:6px 0 2px}
+  .item .ks{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .btn{display:block;background:var(--action);color:#fff;text-decoration:none;font-weight:700;padding:12px;border-radius:10px;font-size:15px;transition:background .2s}
+  .btn:hover{background:var(--action-dark)}
+  .btn:active{background:var(--action-dark)}
+  section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:16px}
+  section h2{font-size:17px;margin-bottom:10px}
+  ol{padding-left:20px}
+  ol li{margin:6px 0}
+  .pay{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+  .pay:last-child{border-bottom:none}
+  .pay .name{font-weight:700}
+  .pay .num{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .note{font-size:14px;color:var(--muted);margin-top:8px}
+  .faq p{margin:8px 0;font-size:15px}
+  .faq b{display:block;margin-top:12px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+  footer a{color:var(--action);text-decoration:none}
+  @media (max-width:380px){.item .price{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 384 512" fill="#fff"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></div>
+    <h1>iTunes Gift Card (US)</h1>
+    <p class="sub">App Store / iTunes / Apple Music / iCloud အတွက်<br>US Region code များ</p>
+    <span class="badge">KPay / WavePay ဖြင့် ဝယ်ယူနိုင်ပါသည်</span>
+  </header>
+
+  <div class="warn">
+    <b>အရေးကြီး:</b> US card သည် <b>US Apple ID</b> မှာသာ redeem လုပ်လို့ရပါသည်။
+    မဝယ်ခင် ကိုယ့် Apple ID region ကို အရင် စစ်ပါ။ Region မှားဝယ်မိရင် ပြန်လဲ၍ မရပါ။
+  </div>
+
+  <!-- ===== CONFIG: ဈေးနှုန်း ပြင်ချင်ရင် ဒီနေရာပဲ ပြင်ပါ (1 USD = 5,400 Ks) ===== -->
+  <div class="grid" id="grid"></div>
+
+  <section>
+    <h2>ဝယ်ယူနည်း</h2>
+    <ol>
+      <li>အပေါ်က ကိုယ်လိုချင်တဲ့ ပမာဏမှာ <b>Order တင်ရန်</b> ကို နှိပ်ပါ — Telegram ပွင့်လာပါမယ်။</li>
+      <li>KPay / WavePay ဖြင့် ငွေလွှဲပြီး screenshot ပို့ပါ။</li>
+      <li>ငွေဝင်တာ စစ်ပြီးတာနဲ့ <b>code ကို Telegram ကနေ ပို့ပေးပါမယ်</b>။</li>
+      <li>App Store &gt; ပရိုဖိုင်ပုံ &gt; Redeem Gift Card မှာ code ထည့်ပါ။</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>ငွေလွှဲရန်</h2>
+    <div class="pay"><span class="name">KBZPay</span><span class="num">09428998811</span></div>
+    <div class="pay"><span class="name">WavePay</span><span class="num">09428998811</span></div>
+    <p class="note">အကောင့်အမည် — <b>Naing Htay Zaw</b>။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။</p>
+  </section>
+
+  <section class="faq">
+    <h2>မေးလေ့ရှိသည်များ</h2>
+    <b>Code က ဘယ်လောက်ကြာရင် ရမလဲ?</b>
+    <p>ငွေဝင်တာ စစ်ပြီးတာနဲ့ ပို့ပေးပါသည်။ ပုံမှန်အားဖြင့် မိနစ်ပိုင်းအတွင်း ရပါသည်။</p>
+    <b>Code က သက်တမ်း ကုန်သလား?</b>
+    <p>မကုန်ပါ။ Redeem လုပ်ထားတဲ့ balance လည်း သက်တမ်း မကုန်ပါ။</p>
+    <b>US Apple ID မရှိရင် ဘယ်လိုလုပ်ရမလဲ?</b>
+    <p>Telegram မှာ မေးပါ — US Apple ID ဖွင့်နည်း လမ်းညွှန်ပေးပါမယ်။</p>
+    <b>တခြား ပမာဏ လိုချင်ရင်?</b>
+    <p>$15 / $50 / $100 လည်း မေးလို့ရပါသည်။ ဈေးနှုန်းက USD ဈေးပေါ် မူတည်ပြီး ပြောင်းနိုင်ပါသည်။</p>
+  </section>
+
+  <footer>
+    <p>မေးမြန်းရန် — <a href="https://t.me/itzm3rei">Telegram @Itzm3Rei</a></p>
+    <p style="margin-top:6px">eFootball Friend Invitation service လည်း ရှိပါသည် — <a href="https://kyaungtharr.github.io/efootball-invite/">ဒီမှာ ကြည့်ပါ</a></p>
+  </footer>
+</div>
+
+<script>
+  // ===== CONFIG =====
+  const RATE = 5400;                 // 1 USD = Ks (ဈေးပြောင်းရင် ဒါပဲ ပြင်)
+  const TELEGRAM = "itzm3rei";
+  const ITEMS = [2, 5, 10, 25];      // ရောင်းမယ့် USD ပမာဏများ
+  // ==================
+
+  const grid = document.getElementById("grid");
+  ITEMS.forEach(usd => {
+    const ks = (usd * RATE).toLocaleString("en-US");
+    const msg = encodeURIComponent(
+      "iTunes Gift Card (US) $" + usd + " (" + ks + " Ks) ဝယ်ချင်ပါတယ်။"
+    );
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML =
+      '<div class="usd">US $' + usd + '</div>' +
+      '<div class="price">' + ks + '</div>' +
+      '<div class="ks">ကျပ်</div>' +
+      '<a class="btn" href="https://t.me/' + TELEGRAM + '?text=' + msg + '">Order တင်ရန်</a>';
+    grid.appendChild(div);
+  });
+</script>
+</body>
+</html>
