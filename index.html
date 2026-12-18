@@ -63,6 +63,9 @@
   .pay .num{font-variant-numeric:tabular-nums;color:var(--muted)}
   .note{font-size:14px;color:var(--muted);margin-top:8px}
   .faq p{margin:8px 0;font-size:15px}
+  .trust-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+  .trust-grid .big{font-size:24px;font-weight:800}
+  .trust-grid .lbl{font-size:13px;color:var(--muted);line-height:1.5}
   .contact-sub{color:var(--muted);font-size:14px;margin-bottom:14px}
   .contact-row{display:flex;flex-wrap:wrap;gap:10px}
   .contact-btn{flex:1 1 150px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--text);text-decoration:none;font-weight:700;font-size:15px;min-height:52px;transition:filter .18s}
@@ -139,6 +142,17 @@
     </div>
   </section>
 
+
+  <section>
+    <h2 data-i18n="trustTitle">ဘာကြောင့် စိတ်ချရလဲ</h2>
+    <div class="trust-grid">
+      <div><div class="big">50+</div><div class="lbl" data-i18n="trust1">eFootball service<br>ဝယ်သူများ</div></div>
+      <div><div class="big" style="font-size:18px;padding-top:4px" data-i18n="trust2big">အမည်အရင်း</div><div class="lbl" data-i18n="trust2">KPay / WavePay<br>Naing Htay Zaw</div></div>
+      <div><div class="big">4</div><div class="lbl" data-i18n="trust3">ဆက်သွယ်ရန် လမ်း<br>ဖုန်းနံပါတ် အပါအဝင်</div></div>
+    </div>
+    <p class="note" data-i18n="trustNote">eFootball Friend Invitation service ကို အရင်ကတည်းက လုပ်နေပြီး ဝယ်သူ ၅၀ ကျော် ရှိပါတယ်။ ငွေလွှဲရမယ့် အကောင့်နာမည်က ကိုယ့်နာမည်အရင်း ဖြစ်လို့ လွှဲခင် တိုက်စစ်လို့ရပါတယ်။</p>
+  </section>
+
   <section class="faq">
     <h2 data-i18n="faqTitle">မေးလေ့ရှိသည်များ</h2>
     <b data-i18n="q1">Code က ဘယ်လောက်ကြာရင် ရမလဲ?</b>
@@ -196,6 +210,11 @@
       payNote:'အကောင့်အမည် — <b>Naing Htay Zaw</b>။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။',
       contactTitle:'အမြန်လိုရင် ချက်ချင်း ဆက်သွယ်ပါ', callBtn:'ဖုန်းခေါ်',
       contactSub:'နံပါတ်တစ်ခုတည်းပဲ — Viber, WhatsApp ဒါမှမဟုတ် ဖုန်းခေါ်ပါ။ KPay / WavePay ငွေလွှဲရမယ့် နံပါတ်လည်း ဒါပဲ (အကောင့်နာမည် Naing Htay Zaw)။',
+      trustTitle:'ဘာကြောင့် စိတ်ချရလဲ',
+      trust1:'eFootball service<br>ဝယ်သူများ', trust2big:'အမည်အရင်း',
+      trust2:'KPay / WavePay<br>Naing Htay Zaw',
+      trust3:'ဆက်သွယ်ရန် လမ်း<br>ဖုန်းနံပါတ် အပါအဝင်',
+      trustNote:'eFootball Friend Invitation service ကို အရင်ကတည်းက လုပ်နေပြီး ဝယ်သူ ၅၀ ကျော် ရှိပါတယ်။ ငွေလွှဲရမယ့် အကောင့်နာမည်က ကိုယ့်နာမည်အရင်း ဖြစ်လို့ လွှဲခင် တိုက်စစ်လို့ရပါတယ်။',
       faqTitle:'မေးလေ့ရှိသည်များ',
       q1:'Code က ဘယ်လောက်ကြာရင် ရမလဲ?',
       a1:'ငွေဝင်တာ စစ်ပြီးတာနဲ့ ပို့ပေးပါသည်။ ပုံမှန်အားဖြင့် မိနစ်ပိုင်းအတွင်း ရပါသည်။',
@@ -223,6 +242,11 @@
       payNote:'Account name — <b>Naing Htay Zaw</b>. After paying, send the screenshot on Telegram.',
       contactTitle:'In a hurry? Reach me right away', callBtn:'Call',
       contactSub:'One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number (account name: Naing Htay Zaw).',
+      trustTitle:'Why you can trust us',
+      trust1:'eFootball service<br>customers', trust2big:'Real name',
+      trust2:'KPay / WavePay<br>Naing Htay Zaw',
+      trust3:'ways to contact<br>including phone',
+      trustNote:'We have been running the eFootball Friend Invitation service with 50+ customers. The payment account is under our real name, so you can verify it before paying.',
       faqTitle:'FAQ',
       q1:'How long until I get the code?',
       a1:'Sent as soon as payment is confirmed — usually within minutes.',
