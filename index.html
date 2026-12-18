@@ -60,6 +60,10 @@
   .pay .num{font-variant-numeric:tabular-nums;color:var(--muted)}
   .note{font-size:14px;color:var(--muted);margin-top:8px}
   .faq p{margin:8px 0;font-size:15px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cbtn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:12px 8px;border-radius:10px;font-size:15px;color:#fff;transition:opacity .2s}
+  .cbtn:active{opacity:.85}
+  .cbtn.tg{background:#229ed9}.cbtn.vb{background:#7360f2}.cbtn.wa{background:#25d366}.cbtn.ph{background:var(--text);color:var(--bg)}
   .faq b{display:block;margin-top:12px}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   footer a{color:var(--action);text-decoration:none}
@@ -102,6 +106,18 @@
     <div class="pay"><span class="name">KBZPay</span><span class="num">09428998811</span></div>
     <div class="pay"><span class="name">WavePay</span><span class="num">09428998811</span></div>
     <p class="note" data-i18n="payNote">အကောင့်အမည် — <b>Naing Htay Zaw</b>။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။</p>
+  </section>
+
+
+  <section>
+    <h2 data-i18n="contactTitle">ဆက်သွယ်ရန်</h2>
+    <div class="contact-grid">
+      <a class="cbtn tg" href="https://t.me/itzm3rei">Telegram</a>
+      <a class="cbtn vb" href="viber://chat?number=%2B959428998811">Viber</a>
+      <a class="cbtn wa" href="https://wa.me/959428998811">WhatsApp</a>
+      <a class="cbtn ph" href="tel:+959428998811" data-i18n="callBtn">ဖုန်းခေါ်ရန်</a>
+    </div>
+    <p class="note" data-i18n="contactNote">ဖုန်း / Viber / WhatsApp — <b>09 428 998 811</b></p>
   </section>
 
   <section class="faq">
@@ -159,6 +175,8 @@
       step4:'App Store &gt; ပရိုဖိုင်ပုံ &gt; Redeem Gift Card မှာ code ထည့်ပါ။',
       payTitle:'ငွေလွှဲရန်',
       payNote:'အကောင့်အမည် — <b>Naing Htay Zaw</b>။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။',
+      contactTitle:'ဆက်သွယ်ရန်', callBtn:'ဖုန်းခေါ်ရန်',
+      contactNote:'ဖုန်း / Viber / WhatsApp — <b>09 428 998 811</b>',
       faqTitle:'မေးလေ့ရှိသည်များ',
       q1:'Code က ဘယ်လောက်ကြာရင် ရမလဲ?',
       a1:'ငွေဝင်တာ စစ်ပြီးတာနဲ့ ပို့ပေးပါသည်။ ပုံမှန်အားဖြင့် မိနစ်ပိုင်းအတွင်း ရပါသည်။',
@@ -184,6 +202,8 @@
       step4:'Go to App Store &gt; profile photo &gt; Redeem Gift Card and enter the code.',
       payTitle:'Payment',
       payNote:'Account name — <b>Naing Htay Zaw</b>. After paying, send the screenshot on Telegram.',
+      contactTitle:'Contact', callBtn:'Call',
+      contactNote:'Phone / Viber / WhatsApp — <b>09 428 998 811</b>',
       faqTitle:'FAQ',
       q1:'How long until I get the code?',
       a1:'Sent as soon as payment is confirmed — usually within minutes.',
