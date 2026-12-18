@@ -60,6 +60,9 @@
   .pay .bignum{font-size:20px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums}
   .copybtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;flex:none}
   .copybtn:active{background:var(--border)}
+  .paytoggle{width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  #payBody{display:none;margin-top:12px}
+  #payBody.open{display:block}
   .paylogo{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;color:#fff;font-size:14px;font-weight:800;flex:none}
   .paylogo.kpay{background:#1b4f9c}
   .paylogo.wave{background:#f7b500;color:#14202b}
@@ -124,9 +127,12 @@
 
   <section>
     <h2 data-i18n="payTitle">ငွေလွှဲရန်</h2>
+    <button class="paytoggle" id="payToggle" data-i18n="payShow">ငွေလွှဲအကောင့်များ ကြည့်ရန် ▾</button>
+    <div id="payBody">
     <div class="pay"><div><div class="name"><span class="paylogo kpay">K</span>KBZPay</div><div class="holder">Naing Htay Zaw</div><div class="bignum">09 428 998 811</div></div><button class="copybtn" data-copy="09428998811" aria-label="Copy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
     <div class="pay"><div><div class="name"><span class="paylogo wave">W</span>WavePay</div><div class="holder">Naing Htay Zaw</div><div class="bignum">09 428 998 811</div></div><button class="copybtn" data-copy="09428998811" aria-label="Copy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
-    <p class="note" data-i18n="payNote">အကောင့်အမည် — <b>Naing Htay Zaw</b>။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။</p>
+    <p class="note" data-i18n="payNote">အောက်ပါအကောင့်များမှ နှစ်သက်ရာတစ်ခုသို့ ငွေလွှဲပါ။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။</p>
+    </div>
   </section>
 
 
@@ -234,7 +240,7 @@
       step2:'KPay / WavePay ဖြင့် ငွေလွှဲပြီး screenshot ပို့ပါ။',
       step3:'ငွေဝင်တာ စစ်ပြီးတာနဲ့ <b>code ကို Telegram ကနေ ပို့ပေးပါမယ်</b>။',
       step4:'App Store &gt; ပရိုဖိုင်ပုံ &gt; Redeem Gift Card မှာ code ထည့်ပါ။',
-      payTitle:'ငွေလွှဲရန်',
+      payTitle:'ငွေလွှဲရန်', payShow:'ငွေလွှဲအကောင့်များ ကြည့်ရန် ▾', payHide:'ငွေလွှဲအကောင့်များ ပိတ်ရန် ▴',
       payNote:'အောက်ပါအကောင့်များမှ နှစ်သက်ရာတစ်ခုသို့ ငွေလွှဲပါ။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။',
       contactTitle:'အမြန်လိုရင် ချက်ချင်း ဆက်သွယ်ပါ', callBtn:'ဖုန်းခေါ်',
       contactSub:'နံပါတ်တစ်ခုတည်းပဲ — Viber, WhatsApp ဒါမှမဟုတ် ဖုန်းခေါ်ပါ။ KPay / WavePay ငွေလွှဲရမယ့် နံပါတ်လည်း ဒါပဲ (အကောင့်နာမည် Naing Htay Zaw)။',
@@ -276,7 +282,7 @@
       step2:'Pay by KPay / WavePay and send the screenshot.',
       step3:'Once payment is confirmed, <b>the code is sent to you on Telegram</b>.',
       step4:'Go to App Store &gt; profile photo &gt; Redeem Gift Card and enter the code.',
-      payTitle:'Payment',
+      payTitle:'Payment', payShow:'Show payment accounts ▾', payHide:'Hide payment accounts ▴',
       payNote:'Pay to either account below. After paying, send the screenshot on Telegram.',
       contactTitle:'In a hurry? Reach me right away', callBtn:'Call',
       contactSub:'One number for everything — Viber, WhatsApp or a normal call. It is also the KPay / WavePay payment number (account name: Naing Htay Zaw).',
@@ -339,6 +345,8 @@
         chipsEl.appendChild(b);
       });
     }
+    const pt = document.getElementById('payToggle');
+    if (pt) pt.textContent = I18N[lang][document.getElementById('payBody').classList.contains('open') ? 'payHide' : 'payShow'];
     document.documentElement.lang = lang === 'my' ? 'my' : 'en';
     langBtn.textContent = lang === 'my' ? 'EN' : 'မြန်မာ';
     localStorage.setItem('itunes-lang', lang);
@@ -352,6 +360,13 @@
   themeBtn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
   applyLang(); applyTheme();
 
+
+  const payBody = document.getElementById('payBody');
+  const payToggle = document.getElementById('payToggle');
+  payToggle.addEventListener('click', () => {
+    const open = payBody.classList.toggle('open');
+    payToggle.textContent = I18N[lang][open ? 'payHide' : 'payShow'];
+  });
   document.querySelectorAll('.copybtn').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch(e) {}
     const old = b.innerHTML;
