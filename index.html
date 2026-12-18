@@ -66,6 +66,11 @@
   .trust-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
   .trust-grid .big{font-size:24px;font-weight:800}
   .trust-grid .lbl{font-size:13px;color:var(--muted);line-height:1.5}
+  .rform{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+  .rform input,.rform textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;font-size:15px;margin-bottom:10px}
+  .stars{display:flex;gap:4px;margin-bottom:10px}
+  .stars button{background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:var(--border);padding:2px}
+  .stars button.on{color:#f5a623}
   .contact-sub{color:var(--muted);font-size:14px;margin-bottom:14px}
   .contact-row{display:flex;flex-wrap:wrap;gap:10px}
   .contact-btn{flex:1 1 150px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--text);text-decoration:none;font-weight:700;font-size:15px;min-height:52px;transition:filter .18s}
@@ -164,6 +169,16 @@
     <p style="margin:8px 0"><span style="color:#f5a623">★★★★★</span> <span data-i18n="review1">"Code ချက်ချင်းရတယ်၊ redeem လည်း တန်းရတယ်။"</span> — <b>Mg Mg</b></p>
     <p style="margin:8px 0"><span style="color:#f5a623">★★★★★</span> <span data-i18n="review2">"ဈေးသက်သာပြီး ဖြေတာလည်း မြန်တယ်။"</span> — <b>Su Su</b></p>
     <p style="margin:8px 0"><span style="color:#f5a623">★★★★☆</span> <span data-i18n="review3">"US ID ဖွင့်နည်းပါ သင်ပေးတယ်။"</span> — <b>Ko Ko</b></p>
+    <div class="rform">
+      <b data-i18n="writeReview">မှတ်ချက် ရေးရန်</b>
+      <div class="stars" id="stars" style="margin-top:8px">
+        <button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button>
+      </div>
+      <input id="rname" data-i18n-ph="namePh" placeholder="နာမည်">
+      <textarea id="rtext" rows="3" data-i18n-ph="reviewPh" placeholder="မှတ်ချက် ရေးပါ"></textarea>
+      <a class="btn" id="rsend" href="#" data-i18n="sendReview">မှတ်ချက် ပို့ရန်</a>
+      <p class="note" data-i18n="reviewNote">ပို့လိုက်တဲ့ မှတ်ချက်ကို စစ်ပြီးမှ page မှာ တင်ပေးပါမယ်။</p>
+    </div>
   </section>
 
   <section class="faq">
@@ -233,6 +248,9 @@
       review1:'"Code ချက်ချင်းရတယ်၊ redeem လည်း တန်းရတယ်။"',
       review2:'"ဈေးသက်သာပြီး ဖြေတာလည်း မြန်တယ်။"',
       review3:'"US ID ဖွင့်နည်းပါ သင်ပေးတယ်။"',
+      writeReview:'မှတ်ချက် ရေးရန်', namePh:'နာမည်', reviewPh:'မှတ်ချက် ရေးပါ',
+      sendReview:'မှတ်ချက် ပို့ရန်',
+      reviewNote:'ပို့လိုက်တဲ့ မှတ်ချက်ကို စစ်ပြီးမှ page မှာ တင်ပေးပါမယ်။',
       faqTitle:'မေးလေ့ရှိသည်များ',
       q1:'Code က ဘယ်လောက်ကြာရင် ရမလဲ?',
       a1:'ငွေဝင်တာ စစ်ပြီးတာနဲ့ ပို့ပေးပါသည်။ ပုံမှန်အားဖြင့် မိနစ်ပိုင်းအတွင်း ရပါသည်။',
@@ -270,6 +288,9 @@
       review1:'"Got the code instantly, redeemed right away."',
       review2:'"Good price and fast replies."',
       review3:'"They even helped me create a US ID."',
+      writeReview:'Write a review', namePh:'Your name', reviewPh:'Write your review',
+      sendReview:'Send review',
+      reviewNote:'Reviews are checked before they appear on this page.',
       faqTitle:'FAQ',
       q1:'How long until I get the code?',
       a1:'Sent as soon as payment is confirmed — usually within minutes.',
@@ -296,6 +317,10 @@
       const t = I18N[lang][el.dataset.i18n];
       if (t) el.innerHTML = t;
     });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const t = I18N[lang][el.dataset.i18nPh];
+      if (t) el.placeholder = t;
+    });
     document.documentElement.lang = lang === 'my' ? 'my' : 'en';
     langBtn.textContent = lang === 'my' ? 'EN' : 'မြန်မာ';
     localStorage.setItem('itunes-lang', lang);
@@ -308,6 +333,20 @@
   langBtn.addEventListener('click', () => { lang = lang === 'my' ? 'en' : 'my'; applyLang(); });
   themeBtn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
   applyLang(); applyTheme();
+  let rating = 5;
+  const starBtns = document.querySelectorAll('#stars button');
+  function paintStars(){ starBtns.forEach(b => b.classList.toggle('on', +b.dataset.v <= rating)); }
+  starBtns.forEach(b => b.addEventListener('click', () => { rating = +b.dataset.v; paintStars(); }));
+  paintStars();
+  document.getElementById('rsend').addEventListener('click', e => {
+    e.preventDefault();
+    const name = document.getElementById('rname').value.trim() || '-';
+    const text = document.getElementById('rtext').value.trim();
+    if (!text) { document.getElementById('rtext').focus(); return; }
+    const msg = encodeURIComponent('Review ' + rating + '/5\nနာမည်: ' + name + '\nမှတ်ချက်: ' + text);
+    window.open('https://t.me/' + TELEGRAM + '?text=' + msg, '_blank');
+  });
+
 </script>
 </body>
 </html>
