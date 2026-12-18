@@ -56,7 +56,10 @@
   ol li{margin:6px 0}
   .pay{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
   .pay:last-child{border-bottom:none}
-  .pay .name{font-weight:700}
+  .pay .name{font-weight:700;display:flex;align-items:center;gap:8px}
+  .paylogo{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;color:#fff;font-size:14px;font-weight:800;flex:none}
+  .paylogo.kpay{background:#1b4f9c}
+  .paylogo.wave{background:#f7b500;color:#14202b}
   .pay .num{font-variant-numeric:tabular-nums;color:var(--muted)}
   .note{font-size:14px;color:var(--muted);margin-top:8px}
   .faq p{margin:8px 0;font-size:15px}
@@ -107,8 +110,8 @@
 
   <section>
     <h2 data-i18n="payTitle">ငွေလွှဲရန်</h2>
-    <div class="pay"><span class="name">KBZPay</span><span class="num">09428998811</span></div>
-    <div class="pay"><span class="name">WavePay</span><span class="num">09428998811</span></div>
+    <div class="pay"><span class="name"><span class="paylogo kpay">K</span>KBZPay</span><span class="num">09428998811</span></div>
+    <div class="pay"><span class="name"><span class="paylogo wave">W</span>WavePay</span><span class="num">09428998811</span></div>
     <p class="note" data-i18n="payNote">အကောင့်အမည် — <b>Naing Htay Zaw</b>။ လွှဲပြီးရင် screenshot ကို Telegram မှာ ပို့ပါ။</p>
   </section>
 
